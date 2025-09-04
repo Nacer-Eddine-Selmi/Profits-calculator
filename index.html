@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>نظام أرباح محل الحجاب — فخم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#f8f7f3;
+      --accent:#c59d5f; /* gold */
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.06);
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --touch-size:48px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Cairo',sans-serif;
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#081223);
+      color:var(--card);
+      min-height:100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:1100px;margin:28px auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:68px;height:68px;border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),#f3d9a5);
+      display:flex;align-items:center;justify-content:center;color:#081223;
+      font-weight:800;font-size:28px;box-shadow:0 6px 18px rgba(197,157,95,0.25)
+    }
+    h1{margin:0;color:var(--card);font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .card{
+      background:rgba(255,255,255,0.04);
+      border-radius:14px;padding:18px;
+      box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)
+    }
+
+    .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:20px}
+    @media(max-width:880px){
+      .grid{grid-template-columns:1fr}
+      .aside{order:1}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .logo{width:56px;height:56px;font-size:22px}
+      .wrap{padding:18px;margin:16px auto}
+    }
+
+    label{display:block;color:var(--muted);font-weight:600;margin-bottom:8px}
+    input[type="date"], input[type="number"]{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);
+      background:transparent;color:var(--card);font-size:14px;
+      height:44px;
+    }
+    .muted{color:var(--muted)}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#e7c892);
+      border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;color:#081223;
+      min-height:var(--touch-size);
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--card);
+      padding:8px 12px;border-radius:10px;min-height:var(--touch-size);
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+
+    /* جدول مرن / قابل للتمرير */
+    .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;margin-top:12px}
+    table{width:100%;border-collapse:collapse;min-width:720px;background:transparent}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:center;font-size:14px;color:var(--card)}
+    thead th{background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));font-weight:700}
+    tfoot th{background:transparent;color:var(--accent);font-size:15px}
+
+    /* when screen is narrow, allow table to shrink and increase font touchability */
+    @media(max-width:600px){
+      :root{ --touch-size:56px }
+      .logo{width:52px;height:52px;font-size:20px}
+      h1{font-size:18px}
+      input[type="date"], input[type="number"]{height:52px;padding:14px;font-size:16px}
+      .btn, .ghost{min-height:56px;padding:12px 14px;font-size:16px;border-radius:12px}
+      table{min-width:640px}
+      th,td{padding:14px;font-size:15px}
+      .wrap{padding:16px;margin:12px}
+      .card{padding:14px;border-radius:12px}
+    }
+
+    /* --- iPhone 12 Pro specific optimizations (approx width 390px) --- */
+    @media (max-width:430px) {
+      :root{ --touch-size:60px }
+      .wrap{padding:14px;margin:10px auto}
+      header{align-items:center}
+      .brand{gap:10px}
+      .logo{width:52px;height:52px;font-size:20px}
+      h1{font-size:18px;text-align:center}
+      p.lead{font-size:13px;text-align:center}
+
+      /* Convert table to card list for better mobile readability */
+      .table-wrap{overflow:visible}
+      table{min-width:100%;width:100%}
+      thead{display:none}
+      tbody, tr, td, th { display: block; width: 100%; }
+      tr {
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        margin-bottom:12px;
+        padding:12px;
+        border-radius:12px;
+        box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+      }
+      td {
+        padding:8px 0;
+        border-bottom: none;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+      }
+      td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-weight:700;
+        margin-inline-end:10px;
+        font-size:13px;
+        flex: 0 0 auto;
+        white-space:nowrap;
+      }
+      /* give numeric values a bit more room */
+      td span.value { text-align:left; flex:1 1 auto; }
+      /* hide footers' colspan behavior on mobile, show simpler total */
+      tfoot th { display:block; text-align:right; padding-top:8px; }
+    }
+
+    .title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+    .gold{color:var(--accent);font-weight:800}
+
+    .fancy-box{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:10px}
+    .center{text-align:center}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* subtle focus styles for accessibility */
+    input:focus, button:focus { outline: 3px solid rgba(197,157,95,0.15); outline-offset:3px; }
+
+    /* ensure long numbers wrap nicely */
+    td { white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ح</div>
+        <div>
+          <h1>نظام إدارة أرباح محل الحجاب</h1>
+          <p class="lead">واجهة فخمة وسهلة — قم بإدخال المدخول وحسِب الربح مباشرة</p>
+        </div>
+      </div>
+      <div class="fancy-box center">
+        <div class="small muted">المصاريف الشهرية</div>
+        <div class="gold">95,000 دج</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="aside">
+        <div class="card">
+          <div class="title"><div class="small muted">الإعداد السريع</div><div class="small muted">حفظ تلقائي</div></div>
+
+          <label for="profitRate">نسبة الربح (%)</label>
+          <input id="profitRate" type="number" min="0.1" max="100" step="0.1" />
+
+          <div style="height:10px"></div>
+          <div class="small muted">الملاحظة: تغيير النسبة سيُحدِث إعادة حساب تلقائية للسجلات المعروضة.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="small muted">إجراءات</div>
+          <div style="margin-top:10px" class="controls">
+            <button id="exportCSV" class="ghost">تصدير CSV</button>
+            <button id="clearAll" class="ghost">حذف الكل</button>
+          </div>
+
+          <div style="margin-top:12px" class="small muted">السجلات تحفظ محليًا على المتصفح (LocalStorage).</div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="title"><div class="small muted">إدخال البيانات اليومية</div><div class="small muted">أدخل التاريخ والمدخول ثم اضغط إضافة</div></div>
+
+          <label>التاريخ</label>
+          <input id="dateInput" type="date" />
+
+          <label>المدخول (دج)</label>
+          <input id="income" type="number" placeholder="مثال: 20000" />
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button id="addBtn" class="btn">إضافة السجل</button>
+            <button id="clearWeek" class="ghost">تفريغ الأسبوع</button>
+          </div>
+
+          <div style="margin-top:12px" class="small muted">*الحساب: الربح = المدخول × نسبة الربح. المصاريف اليومية محسوبة تقريبيًا كـ 95,000 ÷ 30.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="title"><div class="small muted">سجلات الأسبوع</div><div class="gold" id="weekTotal">إجمالي: 0 دج</div></div>
+
+          <div class="table-wrap">
+            <table aria-label="سجلات الأسبوع">
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>التاريخ</th>
+                  <th>المدخول</th>
+                  <th>الربح</th>
+                  <th>المصاريف اليومية</th>
+                  <th>الربح الصافي</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="5">إجمالي الصافي</th>
+                  <th id="grandTotal">0</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>صمم بلمسة فخامة — يمكنك طلب تعديلات إضافية في التصميم أو الخصائص</footer>
+  </div>
+
+  <script>
+    // بيانات
+    const STORAGE_KEY = 'hijab_fancy_records_v1';
+    const RATE_KEY = 'hijab_profit_rate_v1';
+    const DEFAULT_RATE = 25; // افتراضي 25%
+    const DAILY_EXPENSE = 95000 / 30; // كما في النسخة البسيطة
+    const DAY_NAMES = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+    // عناصر
+    const dateInput = document.getElementById('dateInput');
+    const incomeInput = document.getElementById('income');
+    const addBtn = document.getElementById('addBtn');
+    const recordsTbody = document.getElementById('records');
+    const grandTotalEl = document.getElementById('grandTotal');
+    const weekTotalEl = document.getElementById('weekTotal');
+    const profitRateInput = document.getElementById('profitRate');
+    const exportCSV = document.getElementById('exportCSV');
+    const clearAll = document.getElementById('clearAll');
+    const clearWeek = document.getElementById('clearWeek');
+
+    // الحالة
+    let records = loadRecords();
+    let profitRate = loadRate();
+    profitRateInput.value = profitRate;
+    dateInput.value = formatForInput(new Date());
+
+    // أحداث
+    profitRateInput.addEventListener('input', e => {
+      const v = parseFloat(e.target.value);
+      if(!isNaN(v) && v > 0){ profitRate = v; saveRate(); renderTable(); }
+    });
+
+    addBtn.addEventListener('click', () => {
+      const income = Number(incomeInput.value);
+      const dateVal = dateInput.value;
+      if(!dateVal || isNaN(income) || income <= 0) return alert('أدخل تاريخًا وقيمة مدخول صحيحة');
+      const d = new Date(dateVal + 'T00:00:00');
+      const rec = { id: Date.now(), date: dateVal, income };
+      records.push(rec); saveRecords(); incomeInput.value = ''; renderTable();
+    });
+
+    exportCSV.addEventListener('click', ()=>{
+      if(records.length === 0) return alert('لا يوجد سجلات للتصدير');
+      const hdr = ['date','day','income','profit','dailyExpense','net'];
+      const rows = records.map(r => {
+        const profit = r.income * (profitRate/100);
+        return [r.date, formatDay(r.date), r.income, profit.toFixed(2), DAILY_EXPENSE.toFixed(2), (profit-DAILY_EXPENSE).toFixed(2)];
+      });
+      const csv = [hdr.join(','), ...rows.map(r=>r.join(','))].join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'hijab_records.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    clearAll.addEventListener('click', ()=>{
+      if(!confirm('حذف كل السجلات؟')) return; records = []; saveRecords(); renderTable();
+    });
+
+    clearWeek.addEventListener('click', ()=>{
+      if(!confirm('حذف سجلات هذا الأسبوع؟')) return;
+      const startSat = getWeekStartSat(new Date());
+      const weekDates = getWeekDates(startSat).map(d=>d.toISOString().slice(0,10));
+      records = records.filter(r => !weekDates.includes(r.date)); saveRecords(); renderTable();
+    });
+
+    // وظائف التخزين
+    function loadRecords(){ try{ const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : []; }catch(e){return []} }
+    function saveRecords(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    function loadRate(){ const r = localStorage.getItem(RATE_KEY); return r ? Number(r) : DEFAULT_RATE; }
+    function saveRate(){ localStorage.setItem(RATE_KEY, String(profitRate)); }
+
+    // العرض
+    function renderTable(){
+      recordsTbody.innerHTML = '';
+      let totalNet = 0;
+      for(const r of records){
+        const profit = r.income * (profitRate/100);
+        const net = profit - DAILY_EXPENSE;
+        totalNet += net;
+        const tr = document.createElement('tr');
+
+        // each td includes data-label for mobile card view; also keep a span.value for styling
+        tr.innerHTML = `
+          <td data-label="اليوم"><span class="value">${formatDay(r.date)}</span></td>
+          <td data-label="التاريخ"><span class="value">${formatDateLocal(r.date)}</span></td>
+          <td data-label="المدخول"><span class="value">${formatNumber(r.income)}</span></td>
+          <td data-label="الربح"><span class="value">${formatNumber(profit.toFixed(2))}</span></td>
+          <td data-label="المصاريف اليومية"><span class="value">${formatNumber(DAILY_EXPENSE.toFixed(2))}</span></td>
+          <td data-label="الربح الصافي"><span class="value">${formatNumber(net.toFixed(2))}</span></td>
+        `;
+        recordsTbody.appendChild(tr);
+      }
+      grandTotalEl.textContent = formatNumber(totalNet.toFixed(2));
+      weekTotalEl.textContent = 'إجمالي: ' + formatNumber(totalNet.toFixed(2)) + ' دج';
+    }
+
+    // مساعدة تنسيقات
+    function formatNumber(v){ return new Intl.NumberFormat('ar-DZ').format(Number(v)); }
+    function formatForInput(d){ const yyyy = d.getFullYear(); const mm = String(d.getMonth()+1).padStart(2,'0'); const dd = String(d.getDate()).padStart(2,'0'); return `${yyyy}-${mm}-${dd}`; }
+    function formatDateLocal(dateStr){ const d = new Date(dateStr + 'T00:00:00'); return d.toLocaleDateString('ar-DZ'); }
+    function formatDay(dateStr){ const d = new Date(dateStr + 'T00:00:00'); return DAY_NAMES[d.getDay()]; }
+
+    // helpers لأسابيع
+    function getWeekStartSat(date){ const d = new Date(date.getFullYear(), date.getMonth(), date.getDate()); const day = d.getDay(); const diff = - ((day + 1) % 7); d.setDate(d.getDate() + diff); return d; }
+    function getWeekDates(startSat){ const arr = []; for(let i=0;i<7;i++){ arr.push(new Date(startSat.getFullYear(), startSat.getMonth(), startSat.getDate() + i)); } return arr; }
+
+    // تهيئة أولية
+    renderTable();
+  </script>
+</body>
+</html>
